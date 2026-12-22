@@ -7,6 +7,14 @@ button { font:inherit; color:var(--ink); background:#3a2a19; border:1px solid va
 button:disabled { opacity:.35; }
 button.primary, button[aria-pressed="true"] { background:var(--gold); color:#1c1208; border-color:var(--gold); }
 button:focus-visible, textarea:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.loading-screen { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at center,#21170e 0%,#0b0806 72%); color:var(--ink); text-align:center; }
+.loading-content { display:flex; flex-direction:column; align-items:center; gap:10px; width:min(100%,360px); }
+.loading-content h1 { margin:8px 0 0; font-size:clamp(24px,6vw,32px); font-weight:500; letter-spacing:.12em; }
+.loading-content p { margin:0; color:var(--gold); font-size:15px; }
+.loading-content span { margin-top:4px; color:var(--dim); font-size:12px; }
+.loading-spinner { width:42px; height:42px; border:2px solid rgba(224,178,92,.2); border-top-color:var(--gold); border-right-color:var(--gold); border-radius:50%; animation:loading-spin 1s linear infinite; }
+@keyframes loading-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .loading-spinner { animation:none; border-color:var(--gold); } }
 .hud { position:fixed; top:calc(8px + env(safe-area-inset-top)); left:8px; display:flex; gap:10px; align-items:center; text-align:left; background:var(--panel); max-width:calc(100% - 16px); }
 .hud small { display:block; color:var(--dim); font-size:11px; }
 .compass { width:34px; height:34px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; flex:none; }
