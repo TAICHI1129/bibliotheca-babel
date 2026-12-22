@@ -21,7 +21,7 @@ function Instances({ geo, mat, local }: { geo: THREE.BufferGeometry; mat: THREE.
     const m = new THREE.Matrix4(), t = new THREE.Matrix4();
     let n = 0;
     for (const [f, r] of CELLS) {
-      t.makeTranslation(origin(f, r));
+      const o = origin(f, r); t.makeTranslation(o.x, o.y, o.z);
       for (const l of local) ref.current.setMatrixAt(n++, m.multiplyMatrices(t, l));
     }
     ref.current.instanceMatrix.needsUpdate = true;
@@ -52,7 +52,7 @@ function Books() {
         const k = hash(seed + w * 977 + s * 113 + v);
         const h = 0.38 + ((k >>> 8) % 100) / 1000;
         const m = onWall(WALL_ANGLES[w], APOTHEM - 0.28, volumeOffset(v), shelfY(s) - 0.24 + h / 2, BOOK_W * 0.86, h, 0.32);
-        m.premultiply(new THREE.Matrix4().makeTranslation(origin(f, r)));
+        const o = origin(f, r); m.premultiply(new THREE.Matrix4().makeTranslation(o.x, o.y, o.z));
         ref.current.setMatrixAt(n, m);
         ref.current.setColorAt(n++, c.copy(LEATHER[k % LEATHER.length]));
       }
