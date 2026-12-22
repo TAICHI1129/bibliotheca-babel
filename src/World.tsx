@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SHELVES, VOLUMES, move, Loc } from './address';
@@ -139,6 +139,18 @@ function Architecture() {
   );
 }
 
+/** シーンの初回描画が終わったことを親へ通知 */
+function FirstFrame({ onReady }: { onReady: () => void }) {
+  const done = useRef(false);
+  useFrame(() => {
+    if (!done.current) {
+      done.current = true;
+      requestAnimationFrame(onReady);
+    }
+  });
+  return null;
+}
+
 /** ワープ先の本を光らせる */
 function Highlight() {
   const { target } = useStore();
@@ -236,7 +248,9 @@ function Controls() {
 }
 
 export default function World() {
+  const [loaded, setLoaded] = useState(false);
   return (
+    <>
     <Canvas camera={{ fov: 72, near: 0.1, far: 80 }} dpr={[1, 1.75]} style={{ touchAction: 'none' }}>
       <color attach="background" args={['#0b0806']} />
       <fog attach="fog" args={['#0b0806', 10, 42]} />
@@ -245,6 +259,16 @@ export default function World() {
       <Books />
       <Highlight />
       <Controls />
+      <FirstFrame onReady={() => setLoaded(true)} />
     </Canvas>
+    {!loaded && <div className="loading-screen" role="status" aria-live="polite">
+      <div className="loading-content">
+        <div className="loading-spinner" aria-hidden="true" />
+        <h1>バベル図書館</h1>
+        <p>図書館を準備しています…</p>
+        <span>初回の読み込みには時間がかかることがあります。</span>
+      </div>
+    </div>}
+    </>
   );
 }
